@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-09-19 18:27:38.278776",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "crew_member",
+  "position",
+  "role_in_flight"
+ ],
+ "fields": [
+  {
+   "fieldname": "crew_member",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Crew Member",
+   "options": "Crew Member",
+   "reqd": 1
+  },
+  {
+   "fieldname": "role_in_flight",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Role in Flight",
+   "options": "Pilot-in-Command (Captain)\nCo-Pilot (First Officer)\nFlight Attendant\nLead Attendant / Chief Purser\nRelief Pilot\nEngineer / Technician",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "crew_member.role",
+   "fieldname": "position",
+   "fieldtype": "Data",
+   "label": "Position",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-09-21 18:39:56.817875",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Crew Member Assignment",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

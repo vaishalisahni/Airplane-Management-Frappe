@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+<div class="card p-3 my-2 shop-card">
+    <h4>{{ doc.shop_name }}</h4>
+    <p>Status: {{ doc.status }}</p>
+    <p>Area: {{ doc.area }} sqft</p>
+    {% if doc.tenant %}
+        <p>Tenant: {{ doc.tenant }}</p>
+    {% endif %}
+    <a class="btn btn-info" href="/shops/{{ doc.shop_name }}">View Shop</a>
+</div>
