@@ -8,12 +8,8 @@
  "engine": "InnoDB",
  "field_order": [
   "code",
-  "country",
   "city",
-  "column_break_nmgk",
-  "total_shops",
-  "available_shops",
-  "occupied_shops"
+  "country"
  ],
  "fields": [
   {
@@ -36,26 +32,6 @@
    "in_list_view": 1,
    "label": "Country",
    "reqd": 1
-  },
-  {
-   "fieldname": "total_shops",
-   "fieldtype": "Data",
-   "label": "Total Shops",
-   "read_only": 1
-  },
-  {
-   "fieldname": "column_break_nmgk",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "available_shops",
-   "fieldtype": "Int",
-   "label": "Available Shops"
-  },
-  {
-   "fieldname": "occupied_shops",
-   "fieldtype": "Int",
-   "label": "Occupied Shops"
   }
  ],
  "grid_page_length": 50,
@@ -79,45 +55,6 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Airport Authority Personnel",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Fleet Manager",
-   "share": 1
-  },
-  {
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Travel Agent",
-   "share": 1
-  },
-  {
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Flight Crew Member",
-   "share": 1
   }
  ],
  "row_format": "Dynamic",

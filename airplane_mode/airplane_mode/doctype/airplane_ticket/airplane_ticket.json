@@ -12,30 +12,119 @@
   "status",
   "column_break_ktve",
   "flight",
-  "seat",
-  "gate_number",
   "section_break_lnnw",
+  "source_airport",
   "source_airport_code",
   "column_break_mlxx",
+  "destination_airport",
   "destination_airport_code",
-  "section_break_ynqd",
-  "add_ons",
-  "section_break_tnzr",
-  "flight_price",
-  "column_break_heii",
-  "total_amount",
   "departure_details_section",
   "departure_date",
   "departure_time",
   "column_break_cdiz",
   "duration_of_flight",
-  "section_break_hbpp",
   "amended_from"
  ],
  "fields": [
   {
    "fieldname": "section_break_twgq",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "passenger",
+   "fieldtype": "Link",
+   "label": "Passenger",
+   "options": "Flight Passenger",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Booked\nChecked-In\nBoarded",
+   "default": "Booked",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ktve",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "flight",
+   "fieldtype": "Link",
+   "label": "Flight",
+   "options": "Airplane",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_lnnw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source_airport",
+   "fieldtype": "Link",
+   "label": "Source Airport",
+   "options": "Airport",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_airport_code",
+   "fieldtype": "Data",
+   "label": "Source Airport Code",
+   "fetch_from": "source_airport.code",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_mlxx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_airport",
+   "fieldtype": "Link",
+   "label": "Destination Airport",
+   "options": "Airport",
+   "reqd": 1
+  },
+  {
+   "fieldname": "destination_airport_code",
+   "fieldtype": "Data",
+   "label": "Destination Airport Code",
+   "fetch_from": "destination_airport.code",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "departure_details_section",
+   "fieldtype": "Section Break",
+   "label": "Departure Details"
+  },
+  {
+   "fieldname": "departure_date",
+   "fieldtype": "Date",
+   "label": "Departure Date",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "departure_time",
+   "fieldtype": "Time",
+   "label": "Departure Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_cdiz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "duration_of_flight",
+   "fieldtype": "Duration",
+   "label": "Duration of Flight",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -46,143 +135,6 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
-  },
-  {
-   "fieldname": "passenger",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Passenger",
-   "options": "Flight Passenger",
-   "reqd": 1
-  },
-  {
-   "fieldname": "column_break_ktve",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "flight",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Flight",
-   "options": "Airplane Flight",
-   "reqd": 1
-  },
-  {
-   "fieldname": "section_break_lnnw",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "column_break_mlxx",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fetch_from": "flight.source_airport_code",
-   "fieldname": "source_airport_code",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Source Airport Code",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fetch_from": "flight.destination_airport_code",
-   "fieldname": "destination_airport_code",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Destination Airport Code",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "departure_details_section",
-   "fieldtype": "Section Break",
-   "label": "Departure Details"
-  },
-  {
-   "fetch_from": "flight.date_of_departure",
-   "fieldname": "departure_date",
-   "fieldtype": "Date",
-   "in_standard_filter": 1,
-   "label": "Departure Date",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fetch_from": "flight.time_of_departure",
-   "fieldname": "departure_time",
-   "fieldtype": "Time",
-   "label": "Departure Time",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "column_break_cdiz",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fetch_from": "flight.duration",
-   "fieldname": "duration_of_flight",
-   "fieldtype": "Duration",
-   "label": "Duration of Flight",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fieldname": "section_break_hbpp",
-   "fieldtype": "Section Break"
-  },
-  {
-   "default": "Booked",
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "label": "Status",
-   "options": "Booked\nChecked-In\nBoarded",
-   "reqd": 1
-  },
-  {
-   "fieldname": "section_break_ynqd",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "add_ons",
-   "fieldtype": "Table",
-   "label": "Add Ons",
-   "options": "Airplane Ticket Add-on Item"
-  },
-  {
-   "fieldname": "section_break_tnzr",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "flight_price",
-   "fieldtype": "Currency",
-   "label": "Flight Price",
-   "reqd": 1
-  },
-  {
-   "fieldname": "total_amount",
-   "fieldtype": "Currency",
-   "label": "Total Amount",
-   "read_only": 1
-  },
-  {
-   "fieldname": "column_break_heii",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "seat",
-   "fieldtype": "Data",
-   "label": "Seat",
-   "read_only": 1,
-   "reqd": 1
-  },
-  {
-   "fetch_from": "flight.gate_number",
-   "fieldname": "gate_number",
-   "fieldtype": "Data",
-   "label": "Gate Number",
-   "read_only": 1,
-   "reqd": 1
   }
  ],
  "grid_page_length": 50,
@@ -206,43 +158,10 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Airport Authority Personnel",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "if_owner": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Travel Agent",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Flight Crew Member",
-   "share": 1,
-   "write": 1
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
   }
  ],
  "row_format": "Dynamic",
@@ -251,17 +170,14 @@
  "states": [
   {
    "color": "Gray",
-   "custom": 1,
    "title": "Booked"
   },
   {
    "color": "Purple",
-   "custom": 1,
-   "title": " Checked-In"
+   "title": "Checked-In"
   },
   {
    "color": "Green",
-   "custom": 1,
    "title": "Boarded"
   }
  ],

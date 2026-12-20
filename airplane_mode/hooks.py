@@ -8,9 +8,6 @@ app_license = "mit"
 # Apps
 # ------------------
 
-fixtures = [
-    {"dt": "Shop Type", "filters": [["name", "in", ["Stall", "Walk-through", "Normal"]]]}
-]
 
 
 # required_apps = []
@@ -165,13 +162,6 @@ fixtures = [
 # 		"airplane_mode.tasks.monthly"
 # 	],
 # }
-scheduler_events = {
-    "daily": [
-        "airplane_mode.airport_shop.utils.check_expired_contracts",
-        "airplane_mode.airport_shop.doctype.lease_contract.rent_reminders.send_rent_reminders"
-
-    ]
-}
 
 # Testing
 # -------

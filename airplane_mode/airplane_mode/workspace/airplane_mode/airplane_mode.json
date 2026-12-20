@@ -1,0 +1,48 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"hdr0000001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\",\"col\":12}},{\"id\":\"shortcut000\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airlines\",\"col\":3}},{\"id\":\"shortcut001\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Passengers\",\"col\":3}},{\"id\":\"shortcut002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Airplanes\",\"col\":3}}]",
+ "creation": "2025-09-14 02:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Airplane Mode",
+ "links": [],
+ "modified": "2025-09-14 02:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Airplane Mode",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 1,
+ "shortcuts": [
+  {
+   "label": "Airlines",
+   "link_to": "Airline",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "All Passengers",
+   "link_to": "Flight Passenger",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "All Airplanes",
+   "link_to": "Airplane",
+   "type": "DocType",
+   "doc_view": "List"
+  }
+ ],
+ "title": "Airplane Mode"
+}
