@@ -20,7 +20,7 @@
   },
   {
    "fieldname": "customer_care_number",
-   "fieldtype": "Phone",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Customer Care Number",
    "reqd": 1
@@ -36,8 +36,8 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-09-19 02:33:11.829164",
- "modified_by": "Administrator",
+ "modified": "2026-12-20 18:20:43.654127",
+ "modified_by": "vaishali.sahni@girmantech.com",
  "module": "Airplane Mode",
  "name": "Airline",
  "naming_rule": "Set by user",
