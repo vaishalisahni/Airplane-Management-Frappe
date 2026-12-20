@@ -1,0 +1,10 @@
+{% set color = frappe.form_dict.color or "black" %}
+{% if not color.isalpha() %}{% set color = "black" %}{% endif %}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Show Me Colors</title>
+</head>
+<body style="margin: 0; width: 100vw; height: 100vh; background-color: {{ color }};"></body>
+</html>
