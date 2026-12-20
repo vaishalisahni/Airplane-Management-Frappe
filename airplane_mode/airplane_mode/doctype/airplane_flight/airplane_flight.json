@@ -28,17 +28,19 @@
  "field_order": [
   "section_break_main",
   "airplane",
-  "status",
   "column_break_aaaa",
+  "status",
+  "airport_details_section",
   "source_airport",
   "source_airport_code",
+  "column_break_dddd",
   "destination_airport",
   "destination_airport_code",
   "departure_details_section",
   "date_of_departure",
-  "time_of_departure",
-  "column_break_bbbb",
   "duration",
+  "column_break_bbbb",
+  "time_of_departure",
   "web_view_section",
   "route",
   "column_break_cccc",
@@ -59,6 +61,10 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "column_break_aaaa",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
@@ -66,8 +72,9 @@
    "default": "Scheduled"
   },
   {
-   "fieldname": "column_break_aaaa",
-   "fieldtype": "Column Break"
+   "fieldname": "airport_details_section",
+   "fieldtype": "Section Break",
+   "label": "Airport Details"
   },
   {
    "fieldname": "source_airport",
@@ -83,6 +90,10 @@
    "fetch_from": "source_airport.code",
    "read_only": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_dddd",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "destination_airport",
@@ -112,9 +123,9 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "time_of_departure",
-   "fieldtype": "Time",
-   "label": "Time of Departure",
+   "fieldname": "duration",
+   "fieldtype": "Duration",
+   "label": "Duration",
    "reqd": 1
   },
   {
@@ -122,9 +133,9 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "duration",
-   "fieldtype": "Duration",
-   "label": "Duration",
+   "fieldname": "time_of_departure",
+   "fieldtype": "Time",
+   "label": "Time of Departure",
    "reqd": 1
   },
   {
