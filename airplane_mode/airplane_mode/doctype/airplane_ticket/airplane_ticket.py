@@ -1,6 +1,7 @@
 import random
 
 import frappe
+from frappe import _
 from frappe.model.document import Document
 
 
@@ -10,11 +11,23 @@ def get_random_seat():
 
 class AirplaneTicket(Document):
 	def before_insert(self):
+		self.check_flight_capacity()
 		self.seat = get_random_seat()
 
 	def validate(self):
 		self.remove_duplicate_add_ons()
 		self.calculate_total_amount()
+
+	def check_flight_capacity(self):
+		airplane = frappe.db.get_value("Airplane Flight", self.flight, "airplane")
+		capacity = frappe.db.get_value("Airplane", airplane, "capacity") or 0
+		# cancelled tickets do not occupy a seat
+		booked = frappe.db.count("Airplane Ticket", {"flight": self.flight, "docstatus": ["<", 2]})
+
+		if booked >= capacity:
+			frappe.throw(
+				_("No seats left on flight {0}: the airplane has {1} seats.").format(self.flight, capacity)
+			)
 
 	def before_submit(self):
 		if self.status != "Boarded":

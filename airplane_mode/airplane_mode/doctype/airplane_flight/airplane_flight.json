@@ -1,30 +1,11 @@
 {
  "actions": [],
+ "allow_guest_to_view": 1,
  "allow_rename": 1,
+ "autoname": "format:{airplane}-{MM}-{YYYY}-{#####}",
  "creation": "2025-09-15 00:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "links": [
-  {
-   "link_doctype": "Airplane Ticket",
-   "link_fieldname": "flight"
-  }
- ],
- "modified": "2025-09-15 00:00:00.000000",
- "modified_by": "Administrator",
- "module": "Airplane Mode",
- "name": "Airplane Flight",
- "owner": "Administrator",
- "sort_field": "creation",
- "sort_order": "DESC",
- "states": [],
- "allow_guest_to_view": 1,
- "autoname": "format:{airplane}-{MM}-{YYYY}-{#####}",
- "naming_rule": "Expression",
- "has_web_view": 1,
- "is_published_field": "is_published",
- "route": "flights",
- "is_submittable": 1,
  "field_order": [
   "section_break_main",
   "airplane",
@@ -55,21 +36,21 @@
   {
    "fieldname": "airplane",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Airplane",
    "options": "Airplane",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "column_break_aaaa",
    "fieldtype": "Column Break"
   },
   {
+   "default": "Scheduled",
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Scheduled\nCompleted\nCancelled",
-   "default": "Scheduled"
+   "options": "Scheduled\nCompleted\nCancelled"
   },
   {
    "fieldname": "airport_details_section",
@@ -84,12 +65,12 @@
    "reqd": 1
   },
   {
+   "fetch_from": "source_airport.code",
    "fieldname": "source_airport_code",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Source Airport Code",
-   "fetch_from": "source_airport.code",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "column_break_dddd",
@@ -103,12 +84,12 @@
    "reqd": 1
   },
   {
+   "fetch_from": "destination_airport.code",
    "fieldname": "destination_airport_code",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Destination Airport Code",
-   "fetch_from": "destination_airport.code",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "departure_details_section",
@@ -118,9 +99,9 @@
   {
    "fieldname": "date_of_departure",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Date of Departure",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "duration",
@@ -153,10 +134,10 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "0",
    "fieldname": "is_published",
    "fieldtype": "Check",
-   "label": "Is Published?",
-   "default": "0"
+   "label": "Is Published?"
   },
   {
    "fieldname": "amended_from",
@@ -169,8 +150,25 @@
    "search_index": 1
   }
  ],
+ "has_web_view": 1,
+ "is_published_field": "is_published",
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Airplane Ticket",
+   "link_fieldname": "flight"
+  }
+ ],
+ "modified": "2026-12-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Airplane Flight",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
  "permissions": [
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -180,10 +178,54 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
-   "write": 1,
    "submit": 1,
-   "cancel": 1,
-   "amend": 1
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Airport Authority Personnel",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Agent",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Flight Crew Member",
+   "share": 1
   }
- ]
+ ],
+ "route": "flights",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }
