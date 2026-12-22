@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/airplane_mode/css/picnic.min.css">
+</head>
+<body>
+	<nav>
+		<a href="/shops" class="brand"><span>Airport Shops</span></a>
+	</nav>
+
+	<main style="max-width: 720px; margin: 0 auto; padding: 1rem;">
+		<h1>{{ shop.shop_name }}</h1>
+
+		<article class="card">
+			<section>
+				<table>
+					<tr><th>Shop Number</th><td>{{ shop.shop_number }}</td></tr>
+					<tr><th>Airport</th><td>{{ shop.airport }}</td></tr>
+					<tr><th>Type</th><td>{{ shop.shop_type or "-" }}</td></tr>
+					<tr><th>Area</th><td>{{ shop.area }} sq ft</td></tr>
+					<tr><th>Monthly Rent</th><td>{{ rent }}</td></tr>
+					<tr>
+						<th>Status</th>
+						<td>
+							{% if shop.status == "Available" %}
+								<span class="label success">Available</span>
+							{% else %}
+								<span class="label warning">{{ shop.status }}</span>
+							{% endif %}
+						</td>
+					</tr>
+				</table>
+			</section>
+			<footer>
+				{% if shop.status != "Available" %}
+					<p>This shop is not available for lease right now, but you can still tell us you are interested.</p>
+				{% endif %}
+				<a class="button" href="/shop-lead/new?shop={{ shop.name | urlencode }}">I am interested in renting this shop</a>
+			</footer>
+		</article>
+
+		<p><a href="/shops">&larr; Back to all shops</a></p>
+	</main>
+</body>
+</html>

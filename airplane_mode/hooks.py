@@ -10,6 +10,11 @@ app_license = "mit"
 
 
 
+# Shop Types that ship with the app
+fixtures = [
+	{"dt": "Shop Type", "filters": [["name", "in", ["Stall", "Walk-through", "Normal"]]]},
+]
+
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
@@ -239,3 +244,21 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+# Website
+# ------------------
+
+# /shops/<shop> is served by www/shop_details
+website_route_rules = [
+	{"from_route": "/shops/<shop>", "to_route": "shop_details"},
+]
+
+# Scheduled Tasks
+# ---------------
+
+scheduler_events = {
+	"daily": [
+		"airplane_mode.airport_shop.utils.check_expired_contracts",
+		"airplane_mode.airport_shop.doctype.lease_contract.rent_reminders.send_rent_reminders",
+	],
+}

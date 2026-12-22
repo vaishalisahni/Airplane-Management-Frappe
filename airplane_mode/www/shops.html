@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/airplane_mode/css/picnic.min.css">
+</head>
+<body>
+	<nav>
+		<a href="/shops" class="brand"><span>Airport Shops</span></a>
+	</nav>
+
+	<main style="max-width: 960px; margin: 0 auto; padding: 1rem;">
+		<h1>Shops at our airports</h1>
+		<p>Browse the shops and see which ones are free to rent.</p>
+
+		{% if not shops %}
+			<p>No shops are listed right now.</p>
+		{% else %}
+		<table>
+			<thead>
+				<tr>
+					<th>Shop</th>
+					<th>Airport</th>
+					<th>Type</th>
+					<th>Area (sq ft)</th>
+					<th>Status</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for shop in shops %}
+				<tr>
+					<td data-label="Shop">{{ shop.shop_number }} - {{ shop.shop_name }}</td>
+					<td data-label="Airport">{{ shop.airport }}</td>
+					<td data-label="Type">{{ shop.shop_type or "-" }}</td>
+					<td data-label="Area">{{ shop.area }}</td>
+					<td data-label="Status">
+						{% if shop.status == "Available" %}
+							<span class="label success">Available</span>
+						{% else %}
+							<span class="label warning">{{ shop.status }}</span>
+						{% endif %}
+					</td>
+					<td><a class="button" href="/shops/{{ shop.name | urlencode }}">View</a></td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		{% endif %}
+	</main>
+</body>
+</html>

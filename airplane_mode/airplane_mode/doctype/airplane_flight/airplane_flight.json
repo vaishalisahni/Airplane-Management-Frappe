@@ -22,6 +22,9 @@
   "duration",
   "column_break_bbbb",
   "time_of_departure",
+  "gate_number",
+  "crew_section",
+  "crew_members",
   "web_view_section",
   "route",
   "column_break_cccc",
@@ -148,6 +151,23 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "gate_number",
+   "fieldtype": "Data",
+   "label": "Gate Number",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "crew_section",
+   "fieldtype": "Section Break",
+   "label": "Crew Members"
+  },
+  {
+   "fieldname": "crew_members",
+   "fieldtype": "Table",
+   "label": "Crew Members",
+   "options": "Crew Member Assignment"
   }
  ],
  "has_web_view": 1,
@@ -159,7 +179,7 @@
    "link_fieldname": "flight"
   }
  ],
- "modified": "2026-12-21 12:00:00.000000",
+ "modified": "2026-12-22 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Flight",
