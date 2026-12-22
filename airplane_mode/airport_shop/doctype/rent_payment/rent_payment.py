@@ -58,5 +58,12 @@ class RentPayment(Document):
 		for r in contract.payment_schedule:
 			if str(r.due_date) == str(self.due_date):
 				frappe.db.set_value("Rent Payment Schedule", r.name, {"status": "Pending", "reminder_sent": 0})
-		frappe.db.set_value("Airport Shop", self.shop, "rent_due_date", self.due_date)
+		last_paid = frappe.db.get_value(
+			"Rent Payment",
+			{"shop": self.shop, "docstatus": 1, "name": ["!=", self.name]},
+			"max(payment_date)",
+		)
+		frappe.db.set_value(
+			"Airport Shop", self.shop, {"rent_due_date": self.due_date, "last_rent_paid_date": last_paid}
+		)
 		self.db_set("status", "Pending")
