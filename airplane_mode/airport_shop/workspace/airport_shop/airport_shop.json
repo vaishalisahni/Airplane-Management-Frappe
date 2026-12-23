@@ -1,0 +1,152 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"hdr0000001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\",\"col\":12}},{\"id\":\"shortcut000\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Airport Shops\",\"col\":3}},{\"id\":\"shortcut001\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Lease Contracts\",\"col\":3}},{\"id\":\"shortcut002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Rent Payments\",\"col\":3}},{\"id\":\"shortcut003\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Shop Leads\",\"col\":3}},{\"id\":\"spacer0001\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"hdr0000002\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Browse by Group</b></span>\",\"col\":12}},{\"id\":\"card00000\",\"type\":\"card\",\"data\":{\"card_name\":\"Shops\",\"col\":4}},{\"id\":\"card00001\",\"type\":\"card\",\"data\":{\"card_name\":\"Leasing & Rent\",\"col\":4}},{\"id\":\"card00002\",\"type\":\"card\",\"data\":{\"card_name\":\"Leads & Reports\",\"col\":4}}]",
+ "creation": "2026-12-23 16:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Airport Shop",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Shops",
+   "link_count": 3,
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Airport Shop",
+   "link_type": "DocType",
+   "link_to": "Airport Shop",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Shop Type",
+   "link_type": "DocType",
+   "link_to": "Shop Type",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Airport Shop Settings",
+   "link_type": "DocType",
+   "link_to": "Airport Shop Settings",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Leasing & Rent",
+   "link_count": 3,
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Tenant",
+   "link_type": "DocType",
+   "link_to": "Airport Shop Tenant",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Lease Contract",
+   "link_type": "DocType",
+   "link_to": "Lease Contract",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Rent Payment",
+   "link_type": "DocType",
+   "link_to": "Rent Payment",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Leads & Reports",
+   "link_count": 2,
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Shop Lead",
+   "link_type": "DocType",
+   "link_to": "Shop Lead",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "type": "Link",
+   "label": "Shops by Airport",
+   "link_type": "Report",
+   "link_to": "Shops by Airport",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1,
+   "dependencies": "Airport Shop"
+  }
+ ],
+ "modified": "2026-12-23 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Airport Shop",
+ "name": "Airport Shop",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 2,
+ "shortcuts": [
+  {
+   "label": "Airport Shops",
+   "link_to": "Airport Shop",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Lease Contracts",
+   "link_to": "Lease Contract",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Rent Payments",
+   "link_to": "Rent Payment",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Shop Leads",
+   "link_to": "Shop Lead",
+   "type": "DocType",
+   "doc_view": "List"
+  }
+ ],
+ "title": "Airport Shop"
+}
