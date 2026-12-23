@@ -15,8 +15,19 @@ class AirplaneTicket(Document):
 		self.seat = get_random_seat()
 
 	def validate(self):
+		self.set_flight_price()
 		self.remove_duplicate_add_ons()
 		self.calculate_total_amount()
+
+	def set_flight_price(self):
+		if not self.flight:
+			return
+		flight_price = frappe.db.get_value("Airplane Flight", self.flight, "price")
+		# a customer on the web form must not choose the price, so it always comes from the flight
+		if frappe.flags.in_web_form and flight_price:
+			self.flight_price = flight_price
+		elif self.flight_price is None:
+			self.flight_price = flight_price or 0
 
 	def check_flight_capacity(self):
 		airplane = frappe.db.get_value("Airplane Flight", self.flight, "airplane")

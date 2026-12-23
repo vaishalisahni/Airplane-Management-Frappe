@@ -20,7 +20,7 @@
  "list_columns": [],
  "login_required": 1,
  "max_attachment_size": 0,
- "modified": "2026-12-20 20:00:00.000000",
+ "modified": "2026-12-23 15:30:00.000000",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "book-flight-ticket-web-form",
@@ -33,7 +33,7 @@
  "title": "Book Flight Ticket Web Form",
  "web_form_fields": [
   {
-   "allow_read_on_all_link_options": 0,
+   "allow_read_on_all_link_options": 1,
    "fieldname": "passenger",
    "fieldtype": "Link",
    "hidden": 0,
@@ -47,7 +47,7 @@
    "options": "Flight Passenger"
   },
   {
-   "allow_read_on_all_link_options": 0,
+   "allow_read_on_all_link_options": 1,
    "fieldname": "flight",
    "fieldtype": "Link",
    "hidden": 0,
@@ -70,8 +70,7 @@
    "max_value": 0,
    "precision": "",
    "read_only": 1,
-   "reqd": 1,
-   "show_in_filter": 0
+   "reqd": 0
   }
  ],
  "introduction_text": "Fly with us!"
